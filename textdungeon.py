@@ -47,6 +47,13 @@ def lookfloor(loc, items):
     return itemsfound
 
 
+def floor_message(loc, items):
+    names = lookfloor(loc, items)
+    if not names:
+        return 'There is nothing on the floor.'
+    return 'On the floor: ' + ', '.join(names)
+
+
 def pickuponeitem(loc, items, oneitem):
     for i in items:
         if int(i[0]) == loc[0]:
@@ -125,8 +132,7 @@ def readroomfile(self, filename='sampledungeon.txt'):
             chara = thing[0]
             self.roomdata.append(thing[1:])
         if contents[chara] == 'e':  # end file
-            self.printtobuf('On the floor is' +
-                            str(lookfloor(self.loc, self.items)) + '\n\n')
+            self.printtobuf(floor_message(self.loc, self.items) + '\n\n')
             self.filecontents = contents[:chara - 2]
             break
 
@@ -222,8 +228,7 @@ def starthere(self, kbin):
                 'You are in a dimly lit cavern facing ' +
                 compass(
                     self.direction))
-            self.printtobuf('On the floor is' +
-                            str(lookfloor(self.loc, self.items)))
+            self.printtobuf(floor_message(self.loc, self.items))
             if lockedahead(self.loc, self.doors, self.direction) == 0:
                 if rdat:
                     self.printtobuf(rdat[1])
